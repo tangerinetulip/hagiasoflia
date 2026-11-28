@@ -1,0 +1,7 @@
+{
+  "build.yaml": "f6140a4fa2f1eb2bf897a5dc61c74fdb07dabba7",
+  "config/Sofle.keymap": "c34e59a62937bcef60cecfeed3eda20f8ebee1cd",
+  "config/Sofle.conf": "c67c2fdd2d09f406c0c5b7847c62a19dce7a96e5",
+  "boards/shields/Sofle/Sofle_L.conf": "94f4db7e7212af3a30f40d5e9f83560bf797aa96",
+  "boards/shields/Sofle/Sofle_R.conf": "0a6333806df28d6fb865a0e7003adab08066722e"
+}

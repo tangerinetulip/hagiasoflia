@@ -1,0 +1,2 @@
+# Sofle custom firmware maintenance
+Read `docs/SOFLE-CUSTOM.md` before editing. Target PandaKB Sofle OLED, nice_nano_v2, ZMK v0.3. Preserve all five active layers, three reserved layers, conditional Adjust and encoder mappings. Avoid settings reset. Maintain both halves together. Keep USB-first policy, verify effective Kconfig on both builds, separate display changes from power debugging. Do not claim hardware-tested results without evidence. Never commit private Studio exports blindly. Pin dependencies only after verifying actual resolved revisions.
