@@ -1,6 +1,16 @@
 name: Build ZMK firmware
 on: [push, pull_request, workflow_dispatch]
-
+permissions:
+  contents: read
 jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check committed build inputs
+        run: python3 scripts/check-build-inputs.py --tracked
+      - name: Validate power and keymap configuration
+        run: python3 scripts/validate-sofle.py
   build:
+    needs: preflight
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
