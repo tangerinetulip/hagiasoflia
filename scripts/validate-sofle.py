@@ -3,7 +3,8 @@
 from pathlib import Path
 import re, sys
 root=Path(__file__).resolve().parents[1]
-expected={'CONFIG_ZMK_SLEEP':'n','CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE':'n','CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_USB':'n','CONFIG_ZMK_DISPLAY_BLANK_ON_IDLE':'y'}
+# Bluetooth battery policy (2026-12-18): deep sleep on battery only, RGB and its power rail off on idle.
+expected={'CONFIG_ZMK_SLEEP':'y','CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE':'y','CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_USB':'n','CONFIG_ZMK_RGB_UNDERGLOW_EXT_POWER':'y','CONFIG_ZMK_DISPLAY_BLANK_ON_IDLE':'y'}
 def settings(path):
     values={}
     for line in path.read_text().splitlines():
