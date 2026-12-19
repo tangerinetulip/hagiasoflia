@@ -6,3 +6,8 @@ include:
   - board: nice_nano_v2
     shield: Sofle_R nice_oled
     artifact-name: Sofle_right_oled
+  # Wipes ALL saved settings (Bluetooth pairings, Studio edits, RGB/power state).
+  # Flash only deliberately, to both halves, then reflash the normal firmware.
+  - board: nice_nano_v2
+    shield: settings_reset
+    artifact-name: settings_reset
