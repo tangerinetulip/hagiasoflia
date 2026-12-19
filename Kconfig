@@ -1,0 +1,31 @@
+# Astralis per-key RGB renderer (based on Astra's "reciprocal phosphor" prototype 0.1, MIT).
+config ASTRALIS_RGB
+    bool "Astralis per-key RGB renderer (experimental)"
+    depends on !ZMK_RGB_UNDERGLOW
+    select LED_STRIP
+    # Stock ZMK only turns SPI on when its own underglow is enabled; the
+    # ws2812-spi strip driver needs it.
+    select SPI
+    select ZMK_LOW_PRIORITY_WORK_QUEUE
+    default n
+
+if ASTRALIS_RGB
+
+config ASTRALIS_RGB_DIAGNOSTIC
+    bool "Show colour-coded LED index frames instead of rendering (for building led-map)"
+    default n
+
+config ASTRALIS_RGB_ANIMATE_DEFAULT
+    bool "Start in animated mode (otherwise static)"
+    default y
+
+config ASTRALIS_RGB_BATTERY_SCALE
+    int "Brightness scale in percent while not on USB power"
+    range 0 100
+    default 25
+
+config ASTRALIS_RGB_COLOR_EXCHANGE
+    bool "Exchange main-field hues rather than brightness prominence"
+    default n
+
+endif

@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--tracked", action="store_true", help="Require all build inputs to be tracked by Git")
 args = parser.parse_args()
-required = ["zephyr/module.yml", "config/west.yml", "config/Sofle.conf", "config/Sofle.keymap", "build.yaml", ".github/workflows/build.yml", "scripts/validate-sofle.py"]
+required = ["zephyr/module.yml", "CMakeLists.txt", "Kconfig", "src/astralis_rgb.c", "src/astralis_effect.c", "include/astralis/effect.h", "include/dt-bindings/astralis/rgb.h", "dts/behaviors/astralis_rgb.dtsi", "dts/bindings/astralis/astralis,reciprocal-rgb.yaml", "dts/bindings/behaviors/astralis,behavior-rgb.yaml", "config/west.yml", "config/Sofle.conf", "config/Sofle.keymap", "build.yaml", ".github/workflows/build.yml", "scripts/validate-sofle.py"]
 required += ["boards/shields/Sofle/" + n for n in ("Kconfig.defconfig", "Kconfig.shield", "Sofle-layouts.dtsi", "Sofle.dtsi", "Sofle.keymap", "Sofle.zmk.yml", "Sofle_L.conf", "Sofle_L.overlay", "Sofle_R.conf", "Sofle_R.overlay")]
 missing = [n for n in required if not (root / n).is_file() or not (root / n).stat().st_size]
 if missing:

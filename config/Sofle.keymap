@@ -15,12 +15,16 @@
  * RAISE Z X C V: undo, cut (Shift+Del), copy (Ctrl+Ins), paste (Shift+Ins),
  *   which work the same in terminals (Ghostty) and KDE apps. RAISE G: play/pause.
  * LOWER encoders: left = volume, right = next/previous track.
+ * Lighting (Astralis module, both halves): right encoder press = on/off.
+ * ADJUST top letter row Q W E R: low / dim / normal brightness, sync phase.
+ * ADJUST home row A S: static / animated.
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/rgb.h>
+#include <behaviors/astralis_rgb.dtsi>
+#include <dt-bindings/astralis/rgb.h>
 #include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/outputs.h>
 
@@ -50,7 +54,7 @@
 &kp GRAVE &kp N1 &kp N2   &kp N3   &kp N4    &kp N5                                     &kp N6 &kp N7    &kp N8    &kp N9   &kp N0   &kp MINUS
 &kp TAB   &kp Q  &kp W    &kp E    &kp R     &kp T                                      &kp Y  &kp U     &kp I     &kp O    &kp P    &kp DEL
 &kp ESC   &kp A  &kp S    &kp D    &kp F     &kp G                                      &kp H  &kp J     &kp K     &kp L    &kp SEMI &kp SQT
-&kp LSHFT &kp Z  &kp X    &kp C    &kp V     &kp B      &kp C_MUTE &rgb_ug RGB_TOG      &kp N  &kp M     &kp COMMA &kp DOT  &kp FSLH &kp RET
+&kp LSHFT &kp Z  &kp X    &kp C    &kp V     &kp B      &kp C_MUTE &astrgb AST_RGB_TOG      &kp N  &kp M     &kp COMMA &kp DOT  &kp FSLH &kp RET
                  &kp LGUI &kp LALT &kp LCTRL &mo LOWER  &kp SPACE              &kp BSPC  &mo RAISE  &kp RCTRL &kp RALT  &kp RGUI
             >;
 
@@ -63,7 +67,7 @@
 &kp GRAVE &kp N1   &kp N2   &kp N3   &kp N4    &kp N5                                     &kp N6 &kp N7    &kp N8    &kp N9   &kp N0 &kp FSLH
 &kp TAB   &kp SQT  &kp COMMA &kp DOT &kp P     &kp Y                                      &kp F  &kp G     &kp C     &kp R    &kp L  &kp BSPC
 &kp ESC   &kp A    &kp O    &kp E    &kp U     &kp I                                      &kp D  &kp H     &kp T     &kp N    &kp S  &kp MINUS
-&kp LSHFT &kp SEMI &kp Q    &kp J    &kp K     &kp X      &kp C_MUTE &rgb_ug RGB_TOG      &kp B  &kp M     &kp W     &kp V    &kp Z  &kp RET
+&kp LSHFT &kp SEMI &kp Q    &kp J    &kp K     &kp X      &kp C_MUTE &astrgb AST_RGB_TOG      &kp B  &kp M     &kp W     &kp V    &kp Z  &kp RET
                    &kp LGUI &kp LALT &kp LCTRL &mo LOWER  &kp SPACE              &kp BSPC  &mo RAISE  &kp RCTRL &kp RALT  &kp RGUI
             >;
 
@@ -98,9 +102,9 @@
             display-name = "Adjust";
             bindings = <
 &bt BT_CLR        &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4                            &none &none &none &none &none &none
-&ext_power EP_TOG &rgb_ug RGB_HUD &rgb_ug RGB_HUI &rgb_ug RGB_SAD &rgb_ug RGB_SAI &rgb_ug RGB_EFF                         &kp INS &kp PSCRN &none &none &none &none
-&out OUT_TOG      &rgb_ug RGB_BRD &rgb_ug RGB_BRI &none           &none           &kp CLCK                                   &none &none &none &none &none &none
-&bootloader       &sys_reset      &none           &none           &none           &none            &none &rgb_ug RGB_TOG  &to QWERTY &to DVORAK &none &none &sys_reset &bootloader
+&ext_power EP_TOG &astrgb AST_RGB_LOW &astrgb AST_RGB_DIM &astrgb AST_RGB_NORMAL &astrgb AST_RGB_SYNC &none                         &kp INS &kp PSCRN &none &none &none &none
+&out OUT_TOG      &astrgb AST_RGB_STATIC &astrgb AST_RGB_ANIMATE &none           &none           &kp CLCK                                   &none &none &none &none &none &none
+&bootloader       &sys_reset      &none           &none           &none           &none            &none &astrgb AST_RGB_TOG  &to QWERTY &to DVORAK &none &none &sys_reset &bootloader
                                   &none           &none           &none           &trans           &none           &none  &trans &none &none &none
             >;
         };

@@ -20,3 +20,6 @@ Keep factory UF2 and original Studio export. Power off/disconnect USB and batter
 
 ## Verification limits
 Local static tests, numeric comparison and archive integrity checked. No west, Zephyr SDK, Docker or GitHub network access in assistant build environment; git ls-remote failed DNS resolution. No real firmware compilation or hardware test. New fork has not been inspected. Upstream module main may change. Reference: https://github.com/zmkfirmware/zmk/blob/v0.3/.github/workflows/build-user-config.yml and https://github.com/mctechnology17/zmk-nice-oled.
+
+## Astralis per-key RGB (2026-12-19)
+Stock underglow replaced by the repo-local Astralis module; see docs/ASTRALIS-RGB.md. Stock `&rgb_ug` keys removed from the keymap (the validator rejects them). First build is diagnostic for LED mapping.

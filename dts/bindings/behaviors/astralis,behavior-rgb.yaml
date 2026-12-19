@@ -1,0 +1,3 @@
+description: Astralis lighting commands
+compatible: "astralis,behavior-rgb"
+include: one_param.yaml

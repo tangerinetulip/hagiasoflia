@@ -32,3 +32,14 @@
         compatible = "zmk,battery-nrf-vddh";
     };
 };
+
+/* Astralis per-key RGB topology (src/astralis_rgb.c). Placeholder map: only
+ * valid with CONFIG_ASTRALIS_RGB_DIAGNOSTIC=y. Replace with measured triples
+ * <chain-index key-position thumb-flag> before a normal build. */
+/ {
+    astralis_lighting: astralis_lighting {
+        compatible = "astralis,reciprocal-rgb";
+        right-half;
+        led-map = <0 0xffffffff 0>;
+    };
+};

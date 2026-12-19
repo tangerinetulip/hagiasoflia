@@ -1,0 +1,9 @@
+/ {
+    behaviors {
+        astrgb: astrgb {
+            compatible = "astralis,behavior-rgb";
+            #binding-cells = <1>;
+            display-name = "Astralis RGB";
+        };
+    };
+};

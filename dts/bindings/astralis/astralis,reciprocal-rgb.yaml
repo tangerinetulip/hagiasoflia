@@ -1,0 +1,10 @@
+description: Astralis local LED topology and handedness
+compatible: "astralis,reciprocal-rgb"
+include: base.yaml
+properties:
+  right-half:
+    type: boolean
+  led-map:
+    type: array
+    required: true
+    description: "Triples: local chain index, global ZMK key position (0xffffffff for no key), thumb flag (0 or 1)."
