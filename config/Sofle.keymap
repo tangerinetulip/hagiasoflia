@@ -11,6 +11,7 @@
  * (Lower + Raise held), so they are hard to hit by accident while typing.
  * ADJUST, Esc key: OUT_TOG switches output between USB and Bluetooth.
  * ADJUST, left Shift key and right Enter key: &bootloader (each half enters its own bootloader).
+ * ADJUST, keys next to those (Z and /): &sys_reset (restarts that half, keeps settings).
  * RAISE Z X C V: undo, cut (Shift+Del), copy (Ctrl+Ins), paste (Shift+Ins),
  *   which work the same in terminals (Ghostty) and KDE apps. RAISE G: play/pause.
  * LOWER encoders: left = volume, right = next/previous track.
@@ -99,7 +100,7 @@
 &bt BT_CLR        &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4                            &none &none &none &none &none &none
 &ext_power EP_TOG &rgb_ug RGB_HUD &rgb_ug RGB_HUI &rgb_ug RGB_SAD &rgb_ug RGB_SAI &rgb_ug RGB_EFF                         &kp INS &kp PSCRN &none &none &none &none
 &out OUT_TOG      &rgb_ug RGB_BRD &rgb_ug RGB_BRI &none           &none           &kp CLCK                                   &none &none &none &none &none &none
-&bootloader       &none           &none           &none           &none           &none            &none &rgb_ug RGB_TOG  &to QWERTY &to DVORAK &none &none &none &bootloader
+&bootloader       &sys_reset      &none           &none           &none           &none            &none &rgb_ug RGB_TOG  &to QWERTY &to DVORAK &none &none &sys_reset &bootloader
                                   &none           &none           &none           &trans           &none           &none  &trans &none &none &none
             >;
         };
